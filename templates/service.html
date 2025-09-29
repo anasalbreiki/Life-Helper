@@ -1,0 +1,168 @@
+{% extends "layout.html" %}
+
+{% block title %} Services {% endblock %}
+
+{% block head %}
+<style>
+/* Container grid  */
+.services-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(3, 1fr);
+}
+@media (max-width: 992px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .services-grid { grid-template-columns: 1fr; }
+}
+
+/* card design */
+.service-card {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s ease-in-out;
+}
+
+/* image */
+.service-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-bottom: 1px solid #eee;
+}
+
+/* card body */
+.card-body {
+  padding: 15px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+.service-title {
+  font-size: 1.2rem;
+  margin: 0 0 5px;
+  font-weight: bold;
+}
+.provider-name {
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+.service-price {
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #222;
+}
+.rating {
+  margin-bottom: 10px;
+  color: #f39c12;
+}
+.card-actions {
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+}
+.card-actions .btn {
+  flex: 1;
+  font-size: 0.9rem;
+  padding: 8px 10px;
+}
+</style>
+{% endblock %}
+
+{% block main %}
+<div class="container py-4">
+  <div class="mb-3">
+    <input id="service-search" type="text" class="form-control" placeholder="Search for services or provider...">
+  </div>
+
+  <div id="card" class="services-grid">
+    {% for s in services %}
+    <article class="service-card" data-title="{{ s.title }}" data-provider="{{ s.username }}">
+      <img src="{{ url_for('static', filename= s.image_path if s.image_path else 'uploads/default1.png') }}" 
+      alt="Image of {{ s.title }}" class="service-img">
+
+      <div class="card-body">
+        <h5 class="card-title">{{ s.title }}</h5>
+        <p class="provider-name">Name: {{ s.username }}</p>
+        <p class="service-price">Price: {{ s.price }} OR</p>
+        {% if s.avg_rating %}
+          <p class="rating">Rate: {{ s.avg_rating }}</p>
+        {% endif %}
+        <div class="card-actions">
+          <a href="{{ url_for('servicedetail', service_id=s.id) }}" class="btn btn-sm btn-outline-primary">View Details</a>
+          <a href="{{ url_for('book', service_id=s.id) }}" class="btn btn-sm btn-success">Book Now</a>
+          <button class="btn btn-sm btn-secondary" data-link="{{ url_for('servicedetail', service_id=s.id, _external=True) }}">Share</button>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const searchBox = document.getElementById("service-search");  
+const cardsContainer = document.getElementById("card"); 
+const originalHTML = cardsContainer.innerHTML;
+
+searchBox.addEventListener("input", function() {
+  const query = this.value.trim();
+  if (query === "") {
+    cardsContainer.innerHTML = originalHTML;
+    return;
+  }
+
+  fetch(`/api/services/search?q=${encodeURIComponent(query)}`)
+    .then(res => res.json())
+    .then(services => {
+      cardsContainer.innerHTML = "";
+      if (services.length === 0) {
+        cardsContainer.innerHTML = "<p>No Result</p>";
+        return;
+      }
+
+      services.forEach(h => {
+        const card = document.createElement("article");
+        card.classList.add("service-card");
+        card.setAttribute("data-title", h.title);
+        card.setAttribute("data-provider", h.username);
+
+        // default or uplaod image
+        const imageHTML = `<img src="/static/${h.image_path ? 'uploads/' + h.image_path : 'uploads/default1.png'}" alt="Image of ${h.title}" class="service-img">`;
+
+        const ratingHTML = h.avg_rating !== null && h.avg_rating !== undefined
+          ? `<p class="rating">Rate: ${h.avg_rating}</p>` 
+          : "";
+
+        card.innerHTML = `
+          ${imageHTML}
+          <div class="card-body">
+            <h5 class="card-title">${h.title}</h5>
+            <p class="provider-name">Name: ${h.username}</p>
+            <p class="service-price">Price: ${h.price} OR</p>
+            ${ratingHTML}
+            <div class="card-actions">
+              <a href="/service/${h.id}" class="btn btn-sm btn-outline-primary">View Details</a>
+              <a href="/book/${h.id}" class="btn btn-sm btn-success">Book Now</a>
+              <button class="btn btn-sm btn-secondary" data-link="/service/${h.id}">Share</button>
+            </div>
+          </div>
+        `;
+        cardsContainer.appendChild(card);
+      });
+    })
+    .catch(err => console.error("Error fetching services:", err));
+});
+</script>
+{% endblock %}

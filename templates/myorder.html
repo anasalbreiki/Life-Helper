@@ -1,0 +1,151 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    My Orders
+{% endblock %}
+
+{% block head %}
+<style>
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.orders-table th {
+    background-color: #333;
+    color: white;
+    padding: 10px;
+}
+
+.orders-table td {
+    padding: 10px;
+}
+
+.even-row {
+    background-color: #f2f2f2;
+}
+
+.odd-row {
+    background-color: #e0e0e0;
+}
+
+.review-card {
+    margin-top: 5px;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.alert {
+    margin-top: 5px;
+}
+</style>
+{% endblock %}
+
+{% block main %}
+<h8 class="mb-4 custom-title">My Orders</h8>
+
+{% if role == 'provider' %}
+    <button id="orders-btn" style="margin-bottom:15px;"> My Order 
+        {% if has_new %} 
+            <span class="red-dot"></span> 
+        {% endif %}
+    </button>
+{% endif %}
+
+<table class="orders-table">
+    <thead>
+        <tr>
+            <th>Service</th>
+            {% if role == 'customer' %}
+                <th>Provider</th>
+                <th>Phone</th>
+            {% else %}
+                <th>Customer</th>
+                <th>Phone</th>
+            {% endif %}
+            <th>Status</th>
+            <th>Book Date</th>
+            <th>Review</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for booking in bookings %}
+        <tr class="{% if loop.index0 % 2 == 0 %}even-row{% else %}odd-row{% endif %}">
+            <td>{{ booking.service_name }}</td>
+
+            {% if role == 'customer' %}
+                <td>{{ booking.provider_name }}</td>
+                <td>{{ booking.provider_phone }}</td>
+            {% else %}
+                <td>{{ booking.customer_name }}</td>
+                <td>{{ booking.customer_phone }}</td>
+            {% endif %}
+
+            <td>
+                {% if role == 'provider' %}
+                <form method="POST" action="{{ url_for('update_status', booking_id=booking.booking_id) }}">
+                    <select name="new_status" required>
+                        <option value="pending" {% if booking.status == 'pending' %}selected{% endif %}>pending</option>
+                        <option value="confirmed" {% if booking.status == 'confirmed' %}selected{% endif %}>confirmed</option>
+                        <option value="done" {% if booking.status == 'done' %}selected{% endif %}>done</option>
+                        <option value="canceled" {% if booking.status == 'canceled' %}selected{% endif %}>canceled</option>
+                    </select>
+                    <button type="submit">Update</button>
+                </form>
+                {% else %}
+                    {{ booking.status }}
+                {% endif %}
+            </td>
+
+            <td>{{ booking.booking_date }}</td>
+
+            <td>
+                {% if role == 'customer' and booking.status == 'done' and booking.payment_id %}
+                <div class="review-card" id="review-{{ booking.booking_id }}">
+                    <input type="number" id="rating-{{ booking.booking_id }}" min="1" max="10" value="10" style="width:60px;">
+                    <input type="text" id="comment-{{ booking.booking_id }}" placeholder="Comment" style="width:150px;">
+                    <button onclick="submitReview"({{ booking.payment_id }}, {{ booking.booking_id }})>Submit</button>
+                    <div id="msg-{{ booking.booking_id }}"></div>
+                </div>
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="7">No bookings yet</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function submitReview(payment_id, booking_id){
+    const rating = document.getElementById(`rating-${booking_id}`).value;
+    const comment = document.getElementById(`comment-${booking_id}`).value;
+
+    fetch("/api/review", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ payment_id: payment_id, rating: rating, comment: comment })
+    })
+    .then(res => res.json())
+    .then(data => {
+        const msgDiv = document.getElementById(`msg-${booking_id}`);
+        if(data.success){
+            msgDiv.innerHTML = '<span style="color:green;">Review submitted!</span>';
+            document.getElementById(`rating-${booking_id}`).disabled = true;
+            document.getElementById(`comment-${booking_id}`).disabled = true;
+        } else {
+            msgDiv.innerHTML = '<span style="color:red;">Something went wrong.</span>';
+        }
+    })
+    .catch(err => console.error(err));
+}
+</script>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "layout.html" %} <!-- this page designed depend on layout file -->
+
+{% block title %} Register {% endblock %}
+
+
+{% block main %}
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+
+                <p class="custom-title text-center mb-4">Welcome to Life Helper. Make the life easier </p>
+                <div class="custom-border">
+                    <form action="/register" method="post" class="border p-4 rounded bg-light shadow"> <!-- Form is submitted to /register route using border -->
+                        <h2 class="custom-title text-center mb-4">Register</h2>
+
+                        <!-- Username -->
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Username</label>
+                            <input type="text" class="form-control" name="username" id="username" placeholder="Type Username" required autofocus>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" class="form-control" name="password" id="password" placeholder="Type Password" required>
+                        </div>
+
+                        <!-- Confirm Password -->
+                        <div class="mb-3">
+                            <label for="confirmation" class="form-label">Confirm Password</label>
+                            <input type="password" class="form-control" name="confirmation" id="confirmation" placeholder="Type Password Again" required>
+                        </div>
+
+                        <!-- Role -->
+                        <div class="mb-3">
+                            <label for="role" class="form-label">Role</label>
+                            <select class="form-select" name="role" id="role" required>
+                                <option value="" disabled selected>Select your role</option>
+                                <option value="provider">Provider service</option>
+                                <option value="customer">Customer</option>
+                            </select>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" name="phone" id="phone" placeholder="Type Phone Number" required>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" name="email" id="email" placeholder="Type Email" >
+                        </div>
+
+                        <!-- Submit -->
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">Register</button>
+                        </div>
+
+                        <!-- Link to Login -->
+                        <p class="text-center mt-3">
+                            Already have an account? <a href="/login">Log In</a>
+                        </p>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+

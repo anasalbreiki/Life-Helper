@@ -1,0 +1,80 @@
+{% extends "layout.html" %}
+{% block title %} LogIn {% endblock %}
+{% block body_class %}login-body{% endblock %}
+{% set hide_nav = True %}
+
+
+{% block head %}
+<style>
+   .logo{
+      position: absolute;
+      top: 20px;
+      left: 30px;
+   }
+
+   .top_right {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      display: flex;
+      gap: 20px;
+   }
+   .top_right a {
+      text-decoration: none; 
+   }
+   .top_right a:hover {
+      text-decoration: underline;
+   }
+
+   .login-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;   
+    align-items: flex-start;  
+    height: 100vh;            
+    padding-left: 60px;   
+}
+
+
+   
+
+</style>
+{% endblock %}
+
+
+{% block main %}
+<div>
+    <div class="logo">
+        <a class=" navbar-brand" href="/">
+            <span class="custom-title "><i class="fa-solid fa-person-shelter"></i>LifeHelper</span>
+         </a>
+    </div>
+    <div class="top_right">
+        <a href="/register" class="custom-title">Register</a>
+        <a href="/about" class="custom-title"> About</a>
+    </div>
+</div>
+
+<div class="login-container">
+    <h1 class="custom-title">Login</h1>
+    <p class="custom-title">Welcome back! Please log in to your account.</p>
+   
+<form method="POST" action="/login">
+  <div class="mb-3">
+    <label for="username" class="form-label custom-title">Username:</label>
+    <input type="text" class="form-control" name="username" id="username" placeholder="Type username" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="password" class="form-label custom-title">Password:</label>
+    <input type="password" class="form-control" name="password" id="password" placeholder="Type password" required>
+  </div>
+
+  <div class="mb-3">
+    <button type="submit" class="btn btn-secondary w-100 custom-title">Login</button>
+  </div>
+</form>
+
+</div>
+
+{% endblock %}

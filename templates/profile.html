@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block title %} Profile {% endblock %}
+
+{% block main %}
+
+<div class="card text-center" style="width: 25rem; margin:auto; margin-top:30px;">
+  <!--  profile image -->
+  <img src="{{ url_for('static', filename=user.profile_image if user.profile_image else 'profile_image/default.png') }}" 
+  class="card-img-top rounded-circle mx-auto mt-3"
+  style="width:150px; height:150px; object-fit:cover;" alt="Profile Picture">
+
+
+  <div class="card-body">
+    <form action="/profile/{{ user.id }}" method="POST" enctype="multipart/form-data">
+      <input type="text" name="username" value="{{ user.username }}" class="form-control mb-2" placeholder="Username">
+      <input type="text" name="phone_number" value="{{ user.phone_number }}" class="form-control mb-2" placeholder="Phone">
+      <input type="email" name="email" value="{{ user.email }}" class="form-control mb-2" placeholder="Email">
+      <input type="text" name="location" value="{{ user.location }}" class="form-control mb-2" placeholder="Location">
+      <textarea name="bio" class="form-control mb-2" placeholder="Bio">{{ user.bio }}</textarea>
+      <input type="file" name="profile_image" class="form-control mb-2">
+
+      <div class="d-flex justify-content-between">
+        <button type="submit" class="btn btn-primary w-49">Save</button>
+        <a href="/service" class="btn btn-secondary w-49">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

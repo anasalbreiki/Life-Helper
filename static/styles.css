@@ -1,0 +1,67 @@
+ /**/
+
+
+  html, body {
+    height: 100%;
+    margin: 0;
+}
+
+
+/* layout styles */
+ .up-nav {
+    background-color: #907047f0;
+}
+
+
+body {
+    background-color: #eae5c8;
+    color: #000;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+
+main {
+    flex: 1;
+
+}
+
+
+footer {
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+
+
+/* Custom styles for the font  */
+.custom-title {
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 1px;
+    color: #403f3f;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    font-weight: blode;
+}
+
+
+/* Custom styles for the border */
+.custom-border {
+    border: 5px solid transparent;
+    border-radius: 8px;
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(45deg, rgb(193, 171, 98), rgba(110, 197, 216, 0.477)) border-box;
+}
+
+
+/* Custom styles for the body */
+.login-body { 
+    background-image: url("/static/images/loginbackground.png");
+    background-size: 1280px 725px;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+}
+
+

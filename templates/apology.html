@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Error
+{% endblock %}
+
+{% block main %}
+<h9 class="mb-4">Oops!</h9>
+
+<div style="border: 1px solid #ccc; padding: 20px; background-color:#f8f8f8; border-radius:5px;">
+    <p style="font-size:18px; color:#333;">Error Code: {{ code }}</p>
+    <p style="font-size:16px; color:#555;">{{ message }}</p>
+</div>
+
+<p>If you believe this is a mistake, please try again or contact provider by his phone number.</p>
+{% endblock %}

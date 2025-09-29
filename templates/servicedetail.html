@@ -1,0 +1,73 @@
+{% extends "layout.html" %}
+
+{% block title %} Service Details {% endblock %}
+
+{% block main %}
+<div class="container my-4">
+
+  <!-- title and price -->
+  <div class="row mb-3">
+    <div class="col-md-8">
+      <h2>{{ service.title }}</h2>
+      <p class="text-muted">{{ service.category }}</p>
+    </div>
+    <div class="col-md-4 text-md-end">
+      <h4 class="text-success">{{ service.price }} OR</h4>
+      {% if service.requires_advance_payment %}
+        <small class="text-warning">  Required advance payment : {{ service.advance_percentage }}%</small>
+      {% else %}
+        <small class="text-muted">No Advance Payment</small>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- descreption -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <h5>description:</h5>
+      <p>{{ service.description }}</p>
+    </div>
+  </div>
+
+  <!--  provider details -->
+  <div class="row mb-4">
+    <div class="col-md-6">
+      <h5> provider details: </h5>
+      <ul class="list-unstyled">
+        <li><strong>Name:</strong> {{ service.username }}</li>
+        <li><strong>Phone:</strong> {{ service.phone_number }}</li>
+        {% if service.email %}
+        <li><strong> Email:</strong> {{ service.email }}</li>
+        {% endif %}
+      </ul>
+    </div>
+
+    <!-- rate -->
+    <div class="col-md-6">
+      <h5>rating</h5>
+      {% if reviews.total_reviews > 0 %}
+        <p> rate out of 10 : {{ reviews.avg_rating|round(1) }} / 10</p>
+        <p> number of people rates : {{ reviews.total_reviews }}</p>
+      {% else %}
+        <p class="text-muted">No rates yet </p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- images  -->
+  {% if image %}
+  <div class="row mb-4">
+    <div class="col-12">
+      <h5>images of service </h5>
+      <div class="d-flex flex-wrap gap-2">
+        {% for img in image %}
+          <img src="{{ url_for('static', filename='uploads/' + img.image_path) }}" 
+            alt="Image of {{ service.title }}" class="img-fluid rounded" style="max-width: 200px;">
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

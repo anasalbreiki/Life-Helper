@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+
+{% block title %} My Services {% endblock %}
+
+{% block main %}
+<h2 class="text-center custom-title mt-4">My Services</h2>
+<div class="row mt-3">
+  {% for service in services %}
+  <div class="col-md-4">
+    <div class="card mb-3">
+      <img src="{{ url_for('static', filename='uploads/' ~ (service.img_path if service.img_path else 'default1.png')) }}"
+       class="card-img-top" style="height:200px; object-fit:cover;" alt="Service Image">
+
+      <div class="card-body">
+        <h5 class="card-title">{{ service.title }}</h5>
+        <p class="card-text"><b>Price:</b> ${{ service.price }}</p>
+        <p class="card-text"><b>Status:</b> {{ 'Active' if service.is_active else 'Inactive' }}</p>
+        <a href="/servicedetail/{{ service.id }}" class="btn btn-outline-primary btn-sm">Details</a>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <p class="text-center">No services added yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

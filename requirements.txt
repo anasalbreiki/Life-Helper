@@ -1,0 +1,9 @@
+os
+flask  
+uuid
+flask_session 
+werkzeug.security 
+werkzeug.utils 
+mysql.connector
+functools
+
